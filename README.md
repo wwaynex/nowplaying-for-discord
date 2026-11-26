@@ -17,12 +17,15 @@ A tiny alternative to PreMiD: the Windows part is a **25 KB** program written in
 - Click the title or the cover to open the track, video or stream
 - Popup with switches: turn the status off, turn single services off, hide the cover, the time or the links, show the artist in the member list
 - The status disappears when you pause and comes back when you play
+- English, Ukrainian and Russian interface, picked automatically from your browser and Windows language
 - Works in Chrome, Edge, Brave and Vivaldi (Firefox: as a temporary add-on)
+
+<img src="docs/popup.png" width="300" alt="Extension popup">
 
 ## Install
 
 1. Download `NowPlaying.exe` and `extension.zip` from [Releases](../../releases/latest).
-2. Put `NowPlaying.exe` in a folder where it will stay (for example `C:\NowPlaying`) and run it once. A "Готово!" window means it is installed. If you move the exe later, run it again.
+2. Put `NowPlaying.exe` in a folder where it will stay (for example `C:\NowPlaying`) and run it once. A "Done!" window means it is installed. If you move the exe later, run it again.
 3. Unzip `extension.zip`. Open `chrome://extensions` (or `vivaldi://extensions`, `edge://extensions`), turn on **Developer mode**, click **Load unpacked** and pick the unzipped `extension` folder.
 4. Click the extension icon next to the address bar. If a service says it has no access to the site, turn its switch on and allow access.
 5. Open SoundCloud, YouTube or another site and play something.
@@ -68,6 +71,7 @@ MIT
 - Название и обложка кликабельные, по клику открывается трек, видео или стрим
 - Окошко с переключателями: выключить статус целиком или отдельные сервисы, скрыть обложку, время или ссылки, показывать исполнителя в списке участников
 - На паузе статус пропадает, при воспроизведении появляется снова
+- Интерфейс на английском, украинском и русском, язык выбирается сам по языку браузера и Windows
 - Работает в Chrome, Edge, Brave и Vivaldi (в Firefox как временное дополнение)
 
 ### Установка

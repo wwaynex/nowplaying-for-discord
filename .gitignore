@@ -1,0 +1,4 @@
+*.exe
+host-chrome.json
+host-firefox.json
+release/

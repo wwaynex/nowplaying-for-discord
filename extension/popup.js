@@ -1,3 +1,10 @@
+const t = (key, fallback) => chrome.i18n.getMessage(key) || fallback;
+
+document.documentElement.lang = chrome.i18n.getUILanguage();
+for (const element of document.querySelectorAll('[data-i18n]')) {
+  element.textContent = t(element.dataset.i18n, element.textContent);
+}
+
 const enabledBox = document.getElementById('enabled');
 const statusText = document.getElementById('status');
 const servicesCard = document.getElementById('services');
@@ -15,7 +22,7 @@ for (const service of SERVICES) {
   name.textContent = service.name;
   const note = document.createElement('small');
   note.className = 'warning';
-  note.textContent = 'нет доступа — включи, чтобы разрешить';
+  note.textContent = t('noAccess', 'no access — switch on to allow');
   name.append(note);
 
   const toggle = document.createElement('span');
@@ -47,7 +54,9 @@ for (const service of SERVICES) {
 function render() {
   enabledBox.checked = settings.enabled;
   document.body.classList.toggle('off', !settings.enabled);
-  statusText.textContent = settings.enabled ? 'Статус в Discord включён' : 'Статус в Discord выключен';
+  statusText.textContent = settings.enabled
+    ? t('statusOn', 'Discord status is on')
+    : t('statusOff', 'Discord status is off');
   for (const service of SERVICES) {
     const { box, note } = rows[service.id];
     const allowed = access[service.id] !== false;

@@ -160,6 +160,33 @@ static void run_host(void)
     discord_close();
 }
 
+enum { MSG_DONE, MSG_ERROR };
+
+static const wchar_t *text(int id)
+{
+    static const wchar_t *en[] = {
+        L"Done! Now load the extension in your browser.\nIf you move this exe, run it again.",
+        L"Could not create files next to the exe.\nMove the exe to a normal folder and run it again."
+    };
+    static const wchar_t *uk[] = {
+        L"Готово! Тепер завантаж розширення в браузер.\nЯкщо перемістиш exe, запусти його ще раз.",
+        L"Не вдалося створити файли поруч з exe.\nПеренеси exe у звичайну папку й запусти знову."
+    };
+    static const wchar_t *ru[] = {
+        L"Готово! Теперь загрузи расширение в браузер.\nЕсли переместишь exe, запусти его ещё раз.",
+        L"Не получилось создать файлы рядом с exe.\nПеренеси exe в обычную папку и запусти снова."
+    };
+
+    switch (PRIMARYLANGID(GetUserDefaultUILanguage())) {
+    case LANG_UKRAINIAN:
+        return uk[id];
+    case LANG_RUSSIAN:
+        return ru[id];
+    default:
+        return en[id];
+    }
+}
+
 static int write_manifest(const wchar_t *path, const char *exe_name, const char *allowed)
 {
     FILE *f = _wfopen(path, L"wb");
@@ -203,8 +230,7 @@ static void install(void)
 
     if (!write_manifest(chrome_json, exe_name, "\"allowed_origins\": [\"chrome-extension://" EXT_ID "/\"]") ||
         !write_manifest(firefox_json, exe_name, "\"allowed_extensions\": [\"" FIREFOX_ID "\"]")) {
-        MessageBoxW(NULL, L"Не получилось создать файлы рядом с exe.\nПеренеси exe в обычную папку и запусти снова.",
-                    L"NowPlaying for Discord", MB_ICONERROR);
+        MessageBoxW(NULL, text(MSG_ERROR), L"NowPlaying for Discord", MB_ICONERROR);
         return;
     }
 
@@ -219,8 +245,7 @@ static void install(void)
         set_registry(chromium[i], chrome_json);
     set_registry(L"Software\\Mozilla\\NativeMessagingHosts\\com.scpresence.host", firefox_json);
 
-    MessageBoxW(NULL, L"Готово! Теперь загрузи расширение в браузер.\nЕсли переместишь exe, запусти его ещё раз.",
-                L"NowPlaying for Discord", MB_ICONINFORMATION);
+    MessageBoxW(NULL, text(MSG_DONE), L"NowPlaying for Discord", MB_ICONINFORMATION);
 }
 
 int main(int argc, char **argv)

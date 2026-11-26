@@ -1,0 +1,35 @@
+{
+  "description": {
+    "message": "Show what you are listening to or watching in your Discord status: SoundCloud, YouTube, Twitch, Netflix, Apple Music"
+  },
+  "statusOn": {
+    "message": "Discord status is on"
+  },
+  "statusOff": {
+    "message": "Discord status is off"
+  },
+  "services": {
+    "message": "Services"
+  },
+  "show": {
+    "message": "What to show"
+  },
+  "cover": {
+    "message": "Cover and preview"
+  },
+  "time": {
+    "message": "Progress bar"
+  },
+  "links": {
+    "message": "Clickable title"
+  },
+  "artist": {
+    "message": "Artist in the member list"
+  },
+  "artistNote": {
+    "message": "for music, instead of the service name"
+  },
+  "noAccess": {
+    "message": "no access — switch on to allow"
+  }
+}

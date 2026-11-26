@@ -1,0 +1,35 @@
+{
+  "description": {
+    "message": "Показує у статусі Discord, що ти слухаєш або дивишся: SoundCloud, YouTube, Twitch, Netflix, Apple Music"
+  },
+  "statusOn": {
+    "message": "Статус у Discord увімкнено"
+  },
+  "statusOff": {
+    "message": "Статус у Discord вимкнено"
+  },
+  "services": {
+    "message": "Сервіси"
+  },
+  "show": {
+    "message": "Що показувати"
+  },
+  "cover": {
+    "message": "Обкладинка і прев’ю"
+  },
+  "time": {
+    "message": "Смужка часу"
+  },
+  "links": {
+    "message": "Клікабельна назва"
+  },
+  "artist": {
+    "message": "Виконавець у списку учасників"
+  },
+  "artistNote": {
+    "message": "для музики, замість назви сервісу"
+  },
+  "noAccess": {
+    "message": "немає доступу — увімкни, щоб дозволити"
+  }
+}

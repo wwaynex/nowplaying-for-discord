@@ -1,0 +1,35 @@
+{
+  "description": {
+    "message": "Показывает в статусе Discord, что ты слушаешь или смотришь: SoundCloud, YouTube, Twitch, Netflix, Apple Music"
+  },
+  "statusOn": {
+    "message": "Статус в Discord включён"
+  },
+  "statusOff": {
+    "message": "Статус в Discord выключен"
+  },
+  "services": {
+    "message": "Сервисы"
+  },
+  "show": {
+    "message": "Что показывать"
+  },
+  "cover": {
+    "message": "Обложка и превью"
+  },
+  "time": {
+    "message": "Полоска времени"
+  },
+  "links": {
+    "message": "Кликабельное название"
+  },
+  "artist": {
+    "message": "Исполнитель в списке участников"
+  },
+  "artistNote": {
+    "message": "для музыки, вместо названия сервиса"
+  },
+  "noAccess": {
+    "message": "нет доступа — включи, чтобы разрешить"
+  }
+}
