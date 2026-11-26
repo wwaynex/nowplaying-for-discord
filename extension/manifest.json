@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "NowPlaying for Discord",
+  "version": "1.0",
+  "description": "SoundCloud, YouTube, Twitch, Netflix and Apple Music in your Discord status, by wwaynex",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA49P1JQr0CXZzLwz5HzK3ftYE7r+sAzTF7YcqJA5GmCRbAZN1kC6uRid//rnlSIQxe6LFE+eywl7a5WkjXNs/aCdAgO+LH77N814E2NYP4Goj6oD+p+fRs1bLIWdprxVOmL7lhffrzs+rmzEIIPZ9biajXDzSJ3wR0JMmKA+1Gtdn6OR/zkqSNgkfIpdCqBGloTQIeNaEAk5+BaTCiS96W9aLPq6Qj6XN9+2XzAuLm7YuXq8qI7sQO6WG4rBK8Bf84/w9lWejIBXPbuEI/UxDGgv5eMtU+WApCCG+d8gXVovQ6ab6osqEEB4hTN3tUkVB1gpgC5o2obsYR3esl0ZBOwIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://soundcloud.com/*",
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*",
+    "https://www.netflix.com/*",
+    "https://www.twitch.tv/*",
+    "https://music.apple.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NowPlaying for Discord",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://soundcloud.com/*",
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://www.netflix.com/*",
+        "https://www.twitch.tv/*",
+        "https://music.apple.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://music.apple.com/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sc-presence@local",
+      "strict_min_version": "128.0"
+    }
+  }
+}
